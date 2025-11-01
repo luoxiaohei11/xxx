@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            overflow: auto;
+            position: relative;
+        }
+
+        .love-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .love {
+            display: grid;
+            grid-template-columns: repeat(9, 25px);
+            grid-template-rows: repeat(8, 25px);
+            gap: 2px;
+            width: fit-content;
+            height: fit-content;
+        }
+        
+        .box {
+            width: 25px;
+            height: 25px;
+            border-radius: 2px;
+        }
+        
+        .box:not(.transparent) {
+            background-color: rgb(245, 9, 9);
+            opacity: 0;
+            transform: translateY(-300px);
+            animation: move 4s infinite;
+        }
+        
+        @keyframes move {
+            25% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            65% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(300px);
+            }
+        }
+        
+        .box.delay1 { animation-delay: .1s; }
+        .box.delay2 { animation-delay: .2s; }
+        .box.delay3 { animation-delay: .4s; }
+        .box.delay4 { animation-delay: .5s; }
+        .box.delay5 { animation-delay: .7s; }
+        .box.delay6 { animation-delay: .9s; }
+        
+        .main-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .welcome-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 500px;
+            animation: fadeIn 0.8s ease-out;
+            backdrop-filter: blur(10px);
+        }
+        
+        .welcome-title {
+            color: #ff6b6b;
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .welcome-message {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .mode-selection {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .mode-btn {
+            background: white;
+            color: #666;
+            border: 2px solid #ddd;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            max-width: 150px;
+        }
+        
+        .mode-btn:hover {
+            border-color: #ff8e8e;
+            color: #ff6b6b;
+        }
+        
+        .mode-btn.active {
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+            color: white;
+            border-color: #ff6b6b;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .start-btn {
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            width: 100%;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        .start-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .continue-btn {
+            background: linear-gradient(to right, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            margin-top: 15px;
+            margin-right: 10px;
+        }
+        
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .decline-btn {
+            background: linear-gradient(to right, #f44336, #d32f2f);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+            margin-top: 15px;
+        }
+        
+        .decline-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+        }
+        
+        .tip-container {
+            position: fixed;
+            width: 270px;
+            height: 75px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            z-index: 999;
+            animation: fadeIn 0.8s ease-out;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .tip-container:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tip-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+        }
+        
+        .continue-prompt {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            z-index: 1002;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .progress-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .love {
+                grid-template-columns: repeat(10, 20px);
+                grid-template-rows: repeat(8, 20px);
+            }
+            
+            .box {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .welcome-container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            .welcome-title {
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .love {
+                grid-template-columns: repeat(10, 15px);
+                grid-template-rows: repeat(8, 15px);
+            }
+            
+            .box {
+                width: 15px;
+                height: 15px;
+            }
+            
+            .mode-selection {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .mode-btn {
+                max-width: 200px;
+                width: 100%;
+            }
+        }
+        .name-text {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            pointer-events: none;
+        }
+        .copyright {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #666;
+            font-size: 12px;
+            text-align: center;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .copyright-content {
+            line-height: 1.5;
+        }
+
+        .copyright p {
+            margin: 0 0 8px 0;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .author-info {
+            color: #666;
+        }
+
+        .author-links {
+            margin-top: 5px;
+        }
+
+        .author-links a {
+            color: #ff6b6b;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .author-links a:hover {
+            color: #ff5252;
+            text-decoration: underline;
+        }
+
+        .author-links span {
+            color: #666;
+        }
+    </style>
+</head>
+    <footer class="copyright">
+        <div class="copyright-content">
+            <p>&copy; l love you ❤</p>
+        </div>
+    </footer>
+<body>
+    <div class="love-background">
+        <div class="name-text">郝晨妍祝你天天开心</div>
+        <div class="love">
+            <div class="box transparent"></div>
+            <div class="box white delay6"></div>
+            <div class="box white delay2"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box white delay4"></div>
+            <div class="box white delay3"></div>
+            <div class="box transparent"></div>
+            <div class="box clear white delay5"></div>
+            <div class="box white delay5"></div>
+            <div class="box white delay6"></div>
+            <div class="box white delay3"></div>
+            <div class="box transparent"></div>
+            <div class="box white delay6"></div>
+            <div class="box white delay1"></div>
+            <div class="box white delay4"></div>
+            <div class="box white delay2"></div>
+            <div class="box clear white"></div>
+            <div class="box white delay1"></div>
+            <div class="box white delay4"></div>
+            <div class="box white delay2"></div>
+            <div class="box white delay6"></div>
+            <div class="box white delay3"></div>
+            <div class="box white delay6"></div>
+            <div class="box white delay3"></div>
+            <div class="box white delay1"></div>
+            <div class="box clear white"></div>
+            <div class="box white delay3"></div>
+            <div class="box white delay1"></div>
+            <div class="box white delay1"></div>
+            <div class="box white delay6"></div>
+            <div class="box white delay3"></div>
+            <div class="box white delay5"></div>
+            <div class="box white delay2"></div>
+            <div class="box white delay4"></div>
+            <div class="box clear transparent"></div>
+            <div class="box white delay6"></div>
+            <div class="box white delay1"></div>
+            <div class="box white delay5"></div>
+            <div class="box white delay1"></div>
+            <div class="box white delay5"></div>
+            <div class="box white delay3"></div>
+            <div class="box white delay4"></div>
+            <div class="box transparent"></div>
+            <div class="box clear transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box white delay5"></div>
+            <div class="box white delay1"></div>
+            <div class="box white delay5"></div>
+            <div class="box white delay2"></div>
+            <div class="box white"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box clear transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box white"></div>
+            <div class="box white"></div>
+            <div class="box white delay2"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box clear transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box white delay1"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+            <div class="box transparent"></div>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="welcome-container" id="welcomeContainer">
+            <h1 class="welcome-title">
+                <span>❤</span> Hello 郝晨妍 <span>❤</span>
+            </h1>
+            <p class="welcome-message">
+                请选择一个模式
+            </p>
+            
+            <div class="mode-selection">
+                <button class="mode-btn" data-mode="slow">520</button>
+                <button class="mode-btn" data-mode="fast">1314</button>
+            </div>
+            
+            <button class="start-btn" id="startBtn" disabled>开始</button>
+        </div>
+    </div>
+    
+    <div class="continue-prompt hidden" id="continuePrompt">
+        <h3>恭喜你发现了彩蛋</h3>
+        <p>要查看彩蛋内容吗</p>
+        <button class="continue-btn" id="continueBtn">想</button>
+        <button class="decline-btn" id="declineBtn">不想</button>
+    </div>
+    
+    <div class="progress-container hidden" id="progressContainer">
+        第一阶段进度: <span id="progress">0</span>/5
+    </div>
+    
+    <script>
+        const tips = [
+            '好好吃饭', '好好休息', '早点休息', '天天开心',
+            '记得喝水', '按时吃饭', '注意身体', '记得运动',
+            '放松一下', '保持好心情', '保持健康', '平安喜乐',
+            '开心每一天', '一切顺利', '万事如意', '心想事成',
+            '笑口常开', '保持微笑', '注意保暖', '劳逸结合',
+            '照顾好自己', '记得微笑', '保持乐观', '顺心如意',
+            '记得吃早餐', '别太劳累', '多喝热水', '保持活力',
+            '记得微笑', '保持耐心', '一切安好', '幸福安康'
+        ];
+        
+        const bgColors = [
+            'lightpink', 'skyblue', 'lightgreen', 'lavender', 'lightyellow',
+            'plum', 'coral', 'bisque', 'aquamarine', 'mistyrose', 'honeydew',
+            'peachpuff', 'paleturquoise', 'lavenderblush', 'oldlace', 'lemonchiffon',
+            'lightcyan', 'lightgray', 'lightpink', 'lightsalmon', 'lightseagreen',
+            'lightskyblue', 'lightslategray', 'lightsteelblue', 'lightyellow'
+        ];
+        
+        const welcomeContainer = document.getElementById('welcomeContainer');
+        const startBtn = document.getElementById('startBtn');
+        const continuePrompt = document.getElementById('continuePrompt');
+        const continueBtn = document.getElementById('continueBtn');
+        const declineBtn = document.getElementById('declineBtn');
+        const modeButtons = document.querySelectorAll('.mode-btn');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressElement = document.getElementById('progress');
+        
+        let tipCount = 0;
+        const MAX_TIPS = 300;
+        const SLOW_MODE_INITIAL = 5;
+        let isRunning = false;
+        let selectedMode = null;
+        let slowModeInitialCompleted = false;
+        let initialTipsClicked = 0;
+        let initialTips = [];
+        
+        modeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                modeButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                selectedMode = this.dataset.mode;
+                startBtn.disabled = false;
+            });
+        });
+        
+        function createTip(isInitial = false) {
+            if (tipCount >= MAX_TIPS) {
+                return;
+            }
+            
+            const tipContainer = document.createElement('div');
+            tipContainer.className = 'tip-container';
+            
+            const x = Math.random() * (window.innerWidth - 270);
+            const y = Math.random() * (window.innerHeight - 75);
+            tipContainer.style.left = `${x}px`;
+            tipContainer.style.top = `${y}px`;
+            
+            const bgColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+            tipContainer.style.backgroundColor = bgColor;
+            
+            const tipText = tips[Math.floor(Math.random() * tips.length)];
+            tipContainer.innerHTML = `<div class="tip-text">${tipText}</div>`;
+
+            tipContainer.addEventListener('click', function() {
+                if (tipContainer.parentNode) {
+                    document.body.removeChild(tipContainer);
+
+                    if (isInitial) {
+                        initialTipsClicked++;
+                        progressElement.textContent = initialTipsClicked;
+
+                        if (initialTipsClicked >= SLOW_MODE_INITIAL) {
+                            continuePrompt.classList.remove('hidden');
+                        }
+                    }
+                }
+            });
+            
+            if (!isInitial) {
+                setTimeout(() => {
+                    if (tipContainer.parentNode) {
+                        document.body.removeChild(tipContainer);
+                    }
+                }, 3000);
+            }
+            
+            document.body.appendChild(tipContainer);
+            tipCount++;
+            
+            if (isInitial) {
+                initialTips.push(tipContainer);
+            }
+            
+            if (tipCount >= MAX_TIPS) {
+                setTimeout(() => {
+                    const endPopup = document.createElement('div');
+                    endPopup.className = 'tip-container';
+                    endPopup.style.cssText = `
+                        position: fixed;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        width: 300px;
+                        height: 150px;
+                        background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+                        color: white;
+                        font-size: 24px;
+                        font-weight: bold;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 15px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                        z-index: 10000;
+                        cursor: pointer;
+                    `;
+                    endPopup.innerHTML = '<div>我喜欢你.</div>';
+                    
+                    endPopup.addEventListener('click', function() {
+                        document.body.removeChild(endPopup);
+                        location.reload();
+                    });
+                    
+                    document.body.appendChild(endPopup);
+                    setTimeout(() => {
+                        if (endPopup.parentNode) {
+                            document.body.removeChild(endPopup);
+                            location.reload();
+                        }
+                    }, 3000);
+                    
+                }, 3000);
+            }
+            return tipContainer;
+        }
+        
+        function startTips() {
+            if (isRunning || !selectedMode) return;
+            
+            welcomeContainer.classList.add('hidden');
+            isRunning = true;
+            
+            if (selectedMode === 'fast') {
+                for (let i = 0; i < MAX_TIPS; i++) {
+                    setTimeout(() => {
+                        createTip();
+                    }, i * 20);
+                }
+            } else if (selectedMode === 'slow') {
+                progressElement.textContent = '0';
+                
+                for (let i = 0; i < SLOW_MODE_INITIAL; i++) {
+                    setTimeout(() => {
+                        createTip(true);
+                    }, i * 500);
+                }
+            }
+        }
+        
+        function continueSlowMode() {
+            continuePrompt.classList.add('hidden');
+            
+            initialTips.forEach(tip => {
+                if (tip.parentNode) {
+                    document.body.removeChild(tip);
+                }
+            });
+            initialTips = [];
+            
+            for (let i = tipCount; i < MAX_TIPS; i++) {
+                setTimeout(() => {
+                    createTip();
+                }, (i - tipCount) * 20);
+            }
+        }
+        
+        function declineEasterEgg() {
+            continuePrompt.classList.add('hidden');
+            
+            initialTips.forEach(tip => {
+                if (tip.parentNode) {
+                    document.body.removeChild(tip);
+                }
+            });
+            initialTips = [];
+
+            alert('GoodBye');
+            setTimeout(() => {
+                window.close();
+            }, 500);
+        }
+        
+        startBtn.addEventListener('click', startTips);
+        continueBtn.addEventListener('click', continueSlowMode);
+        declineBtn.addEventListener('click', declineEasterEgg);
+    </script>
+</body>
+</html>
